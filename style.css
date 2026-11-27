@@ -6,3 +6,57 @@
 
 @keyframes drift { from { margin-top: 0; } to { margin-top: 7px; } }
 .game-field { overflow: visible; }
+
+/* Game art: supplied cutouts and the original illustrated bin row. */
+body:has(.game-screen.active){background:#292d2e;color:#f5f5ee}
+body:has(.game-screen.active) .topbar{display:none}
+body:has(.game-screen.active) .app-shell{max-width:1240px;padding-inline:clamp(12px,2.5vw,34px)}
+.home-art{justify-content:center}
+.home-image-wrap{position:relative;inset:auto;width:min(100%,460px);height:100%;max-height:600px;overflow:visible}
+.home-image-wrap img{object-fit:contain;mix-blend-mode:multiply}
+.game-screen{min-height:100svh;max-height:none;padding:15px 0 8px;color:#f7f7f0;gap:0}
+.game-top{gap:11px}
+.game-top .icon-button{background:#1d2223;color:#fff;box-shadow:none}
+.game-top .level-label{color:#fff}
+.game-top .level-kicker{color:#bcc5bd}
+.game-top .hud-pill{background:#1d2223;color:#f6f6ee;box-shadow:none;border:1px solid #ffffff17;border-radius:18px;padding:7px 13px}
+.game-top .hud-pill span{font-size:12px;font-weight:800;letter-spacing:.4px;color:#cad2ca}
+.game-top .hud-pill b{font-size:19px}
+.game-top .time-pill,.game-top .score-pill{margin-left:0}
+.game-top .time-pill{margin-left:auto}
+.game-top .lives-pill{color:#f17f83}
+.game-message{background:#1d2223;color:#f4f5ef;margin:9px auto 8px;border:1px solid #ffffff18;box-shadow:0 5px 16px #0003;font-size:14px;min-height:44px}
+.mascot-small{width:32px;height:38px;object-fit:contain;mix-blend-mode:screen;flex:none}
+.game-field{border-radius:0;min-height:230px;background:linear-gradient(to bottom,#292d2e 0%,#292d2e 52%,#78ac43 52%,#78ac43 100%);isolation:auto}
+.field-hint{color:#edf6df;background:#426d2d99;width:max-content;max-width:90%;padding:2px 12px;border-radius:99px;bottom:7px;left:50%;right:auto;transform:translateX(-50%)}
+.bin-dock{position:relative;display:block;flex:none;width:min(100%,1036px);height:clamp(132px,32vw,340px);max-height:39svh;aspect-ratio:1036/340;margin:0 auto;background-color:#78ac43;background-image:url('assets/game-bin-row.png');background-repeat:no-repeat;background-size:100% 100%;background-position:center;overflow:visible;border-radius:0;padding:0;}
+.drop-bin{position:absolute;top:0;bottom:0;width:25%;min-height:0;padding:0;border:3px solid transparent;border-radius:16px;background:transparent;box-shadow:none;z-index:3}
+.drop-bin:nth-child(1){left:0}.drop-bin:nth-child(2){left:25%}.drop-bin:nth-child(3){left:50%}.drop-bin:nth-child(4){left:75%}
+.drop-bin.highlight{border-color:#fff8;background:#ffffff1f;box-shadow:inset 0 0 0 2px #263a1c55;transform:none}
+.waste-item{width:108px;min-height:104px;justify-content:flex-end;gap:0;background:transparent;border:0;border-radius:0;box-shadow:none;cursor:grab;padding:0 2px 2px}
+.waste-item:hover{transform:translateY(-3px);box-shadow:none}
+.waste-item.dragging{box-shadow:0 12px 22px #1118;filter:brightness(1.08)}
+.item-art{display:block;width:88px;height:82px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 5px 5px #0004)}
+.item-name{display:block;background:#151a1bd9;color:#fff;border-radius:30px;padding:1px 7px;font-size:11px;line-height:1.2;max-width:106px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;box-shadow:0 2px 6px #0004}
+.drop-bin:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.tip-avatar{object-fit:contain;padding:2px;mix-blend-mode:multiply}
+.mascot-small{mix-blend-mode:multiply}
+@media(max-width:560px){
+  .game-screen{min-height:100svh;padding:10px 0 4px}
+  .game-top{gap:5px}.game-top .icon-button{width:34px;height:34px;flex:none}
+  .game-top .level-kicker{font-size:7px}.game-top .level-label b{font-size:13px}
+  .game-top .hud-pill{gap:4px;padding:5px 7px}.game-top .hud-pill span{font-size:9px}.game-top .hud-pill b{font-size:15px}
+  .game-top .lives-pill{font-size:12px;letter-spacing:0}
+  .game-message{font-size:12px;margin:7px auto;min-height:39px;padding:4px 11px}
+  .mascot-small{width:27px;height:32px}
+  .game-field{min-height:220px;background:linear-gradient(to bottom,#292d2e 0%,#292d2e 45%,#78ac43 45%,#78ac43 100%)}
+  .bin-dock{width:100%;height:clamp(132px,38vw,220px);max-height:28svh;}
+  .drop-bin{width:25%;border-radius:9px;border-width:2px}
+  .waste-item{width:83px;min-height:91px}
+  .item-art{width:72px;height:70px}
+  .item-name{max-width:82px;font-size:9px;padding:1px 5px}
+  .field-hint{font-size:10px}
+}
+
+.tip-avatar { object-fit: contain; padding: 2px; mix-blend-mode: multiply; }
+.mascot-small { mix-blend-mode: multiply; }
